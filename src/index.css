@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --bg-canvas: #F6F6F4;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #EFEFEA;
+    --text-primary: #111614;
+    --text-secondary: #525C57;
+    --accent-primary: #0B4F3A;
+    --accent-brass: #9A7B3E;
+  }
+
+  .dark {
+    --bg-canvas: #090D0B;
+    --bg-surface: #111815;
+    --bg-elevated: #17201C;
+    --text-primary: #F2F4F2;
+    --text-secondary: #9AA6A0;
+    --accent-primary: #1B7A5A;
+    --accent-brass: #C8A96A;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helpers for Telegram Mini App on iOS/Android */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Hide scrollbars on horizontal filter rails cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-composited ambient drift animations */
+@keyframes jagDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes jagDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(0.98);
+  }
+}
+
+.animate-jag-drift-a {
+  animation: jagDriftA 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-jag-drift-b {
+  animation: jagDriftB 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jag-drift-a,
+  .animate-jag-drift-b {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

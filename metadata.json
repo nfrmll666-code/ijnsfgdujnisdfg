@@ -1,0 +1,8 @@
+{
+  "name": "SPARTS Jaguar — Клубный авторазбор",
+  "description": "Вертикальное Telegram Mini App для клубного авторазбора Jaguar (@razbor_jaguar): оригинальные запчасти, живая синхронизация фото и цен с Telegram-каналом, подбор по моделям и артикулам.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
